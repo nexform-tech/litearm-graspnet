@@ -1,0 +1,21 @@
+# Python packages for the real-machine pick pipeline.
+#
+# Python 3.10 is required, not just recommended: the AnyGrasp vendor binding is
+# a compiled module named flexivaidk.cpython-310-x86_64-linux-gnu.so, and
+# CPython refuses to import a module built for another minor version.
+#
+#   python3.10 -m venv ~/.venvs/graspnet
+#   ~/.venvs/graspnet/bin/pip install -r requirements.txt
+#
+# The two robot SDKs are NOT on PyPI -- see README section 2.3:
+#   * litearm-python  : pip install -e <checkout>, or set LITEARM_SDK
+#   * litegrip        : set LITEGRIP_SRC to its src/ directory
+numpy>=1.24
+opencv-python>=4.8
+scipy>=1.10
+pyrealsense2>=2.54
+
+# Used by the tools, not by the pick loop itself:
+pillow>=9            # camera_view.py draws the Chinese overlay with PIL
+python-can>=4        # LiteGrip CAN transport
+pyserial>=3          # LiteArm serial transport

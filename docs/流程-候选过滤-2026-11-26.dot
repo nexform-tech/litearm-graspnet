@@ -1,0 +1,47 @@
+digraph candidates {
+  graph [rankdir=TB, fontname="Noto Sans CJK SC", fontsize=15,
+         label="select_grasp()：一个候选要过的全部闸门（按代码顺序）", labelloc=t,
+         nodesep=0.35, ranksep=0.30, bgcolor=white];
+  node  [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC",
+         fontsize=10.5, fillcolor="#f7f7f7", color="#666666", penwidth=1.1];
+  edge  [fontname="Noto Sans CJK SC", fontsize=9, color="#555555", arrowsize=0.65];
+
+  in   [label="AnyGrasp 返回的每一个候选\npose7_cam + width_m", fillcolor="#dbe9f6"];
+  g1   [shape=diamond, label="① 宽度 6–120 mm？", fillcolor="#fff4d6"];
+  g2   [label="相机→基座变换\ncam_to_base + 分区 xy 修正", fillcolor="#e8f0e8"];
+  g3   [shape=diamond, label="② 落在某个抓取四边形内？", fillcolor="#fff4d6"];
+  g4   [shape=diamond, label="③ 在工作区 XY_LIMITS 内？\nx −0.36..0.19  y 0.16..0.53", fillcolor="#fff4d6"];
+  g5   [shape=diamond, label="④ 落在白纸区域内？", fillcolor="#fff4d6"];
+  g6   [shape=diamond, label="⑤ 高度在桌面 −5..+80 mm？", fillcolor="#fff4d6"];
+  g7   [shape=diamond, label="⑥ 深度图同意这个 z？\n±50 mm（防悬空伪影）", fillcolor="#fff4d6"];
+  g8   [shape=diamond, label="⑦ 该像素是纸面，\n或落在一个物体轮廓上？", fillcolor="#fff4d6"];
+  g9   [shape=diamond, label="⑧ 下面确实有物体？\n（颜色掩膜或高度图）", fillcolor="#fff4d6"];
+  g10  [shape=diamond, label="⑨ 不在机械臂自身上？", fillcolor="#fff4d6"];
+  g11  [shape=diamond, label="⑩ 与更靠前的候选相距 >10 mm？", fillcolor="#fff4d6"];
+  build[label="构建两种姿态（原样 / 手指对调 180°）\n· 工具点沿接近轴回退 15.8 mm\n· 夹爪角点地板：任一角 ≥4 mm 离纸\n· 法兰 ≥0.155 m\n· 模型 z 再降 5 mm（下限之上才降）", fillcolor="#e8f0e8"];
+  short[label="短名单：按 10 mm 去重，最多 6 个", fillcolor="#e8f0e8"];
+  ik   [shape=diamond, label="⑪ 抓取位与预抓取位都 IK 可解？\n关节余量 ≥0.15 rad\n任一转角离投放构型 ≤90°", fillcolor="#fff4d6"];
+  pick [label="选：离当前姿态最近的那个解", fillcolor="#e8f0e8"];
+  out  [label="chosen（交给 grasp_and_place）", fillcolor="#dbe9f6"];
+  rej  [label="记入 reasons[]\n最后打印成“被拒原因直方图”", fillcolor="#f6d6d6"];
+
+  in -> g1;
+  g1 -> g2 [label="是"];  g1 -> rej [label="否：width N mm"];
+  g2 -> g3;
+  g3 -> g4 [label="是"];  g3 -> rej [label="否：outside the grasp frame"];
+  g4 -> g5 [label="是"];  g4 -> rej [label="否：xy (x,y)"];
+  g5 -> g6 [label="是"];  g5 -> rej [label="否：outside the paper region"];
+  g6 -> g7 [label="是"];  g6 -> rej [label="否：z 超出"];
+  g7 -> g8 [label="是"];  g7 -> rej [label="否：depth mismatch"];
+  g8 -> g9 [label="是"];  g8 -> rej [label="否：off the flat paper"];
+  g9 -> g10 [label="是"]; g9 -> rej [label="否：bare table"];
+  g10 -> g11 [label="是"]; g10 -> rej [label="否：on the robot"];
+  g11 -> build [label="是"]; g11 -> rej [label="否：same grasp as a\nbetter-ranked candidate"];
+  build -> short;
+  short -> ik;
+  ik -> pick [label="是"];
+  ik -> rej [label="否：margin 0.0X rad at JN"];
+  pick -> out;
+
+  {rank=same; rej; out;}
+}

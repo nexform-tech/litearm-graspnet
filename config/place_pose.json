@@ -1,0 +1,7 @@
+{
+  "note": "Drop point. The arm was parked by hand at 2026-11-16 and this is its TOOL pose (grasp-face centre, 160.835 mm from the flange). Every placement moves here and opens the jaws. Re-record with: python record_place_pose.py",
+  "tool_pose": [0.410421, 0.224514, 0.222006, -2.927003, 0.613799, -2.525696],
+  "flange_pose": [0.316754, 0.200182, 0.350468, -2.927003, 0.613799, -2.525696],
+  "tcp_offset_m": 0.160835,
+  "q_rad": [-0.75605, 0.137097, -0.245098, -1.47879, -0.027657, -0.914588, -0.140192]
+}

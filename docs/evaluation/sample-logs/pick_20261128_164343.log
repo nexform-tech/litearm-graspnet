@@ -1,0 +1,738 @@
+[1/5] arm
+[TIMER] 启动: 连接机械臂                     0.02 s
+      connected  enabled=True faulted=False
+      paper height: measured per frame (no paper_map.npz; run build_paper_map.py to make one)
+      drop pose (fixed, tool): [ 0.4104  0.2245  0.222  -2.927   0.6138 -2.5257]
+      drop flange            : [ 0.3168  0.2002  0.3505 -2.927   0.6138 -2.5257]
+[TIMER] 启动: enable 等待生效                0.01 s
+      movej_sync home first -- the camera needs a clear view
+      moving home: tightest joint on the path is J2 (+12.2 deg from its limit at the target)
+      moving home: wall +436 mm (need 20), mount face +309 mm (need 30) at (+0.013,+0.113,+0.310)
+[TIMER] 运动(movej):moving home              0.08 s
+      at home
+      gripper [ 0.004 -0.058  0.352] -> [0.013 0.113 0.31 ]
+      gripper
+16:43:44 INFO    litegrip.can.transport: CAN transport opened on can0 (mode=CAN)
+16:43:44 INFO    litegrip.can_bus: LiteGripCAN connected on can0 (mode=CAN)
+16:43:44 INFO    litegrip.can.transport: CAN RX filter set on can0: all
+16:43:44 INFO    litegrip.can.controller: Detected MST_ID=0x18 via register read
+16:43:44 INFO    litegrip.can.controller: Motor registered: can_id=0x08 mst_id=0x18 type=DM4310
+16:43:44 INFO    litegrip.can.transport: CAN RX filter set on can0: ['0x18']
+16:43:44 INFO    litegrip: LiteGrip connected: LiteGrip(ch=can0, CAN_ID=0x08, MST_ID=0x18, 已连接, 未使能)
+16:43:44 INFO    litegrip: Calibration loaded from /home/yudao/litegrip-python-latest/src/litegrip/factory_calibration.json
+16:43:44 INFO    litegrip: Calibration loaded from /home/yudao/litegrip-python-latest/src/litegrip/factory_calibration.json: range=86.0 mm，方向=闭合时 rad 增大
+      open() stops at 74 mm (6.8 mm clear of the measured 81 mm reach; calibration claims 86.0 mm)
+      jaw speed 70 mm/s open/close, 40 mm/s grasp
+[TIMER] 夹爪 disable/enable                  0.12 s
+16:43:44 INFO    litegrip: 张开 -0.9771 → -0.9778 rad（70.0 mm/s，0.0 mm，1+60 帧，堵转阈值 0.04765 rad，领先上限 0.05445/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶）
+[TIMER] 夹爪 open() -> 74mm                  0.32 s
+      open(): 74.0 -> 74.0 mm (work stroke 74, ok=True, reached=True, stalled=False)
+[TIMER] 夹爪等待到位 (74.0mm)                0.00 s
+      gripper calibrated+enabled, opening 74.0 mm (target 74)
+[TIMER] 启动: 夹爪使能 + 张到 74mm           0.61 s
+[TIMER] 启动: AnyGrasp 客户端                0.00 s
+[cycle 1] capture
+[TIMER] ---------- cycle start ----------
+[TIMER]   丢 10 帧                           0.30 s   |   2.38 s
+[TIMER]   取 5 帧中值                        0.22 s   |   2.60 s
+[TIMER]   白纸区域                           0.06 s   |   2.67 s
+[TIMER]   平面拟合                           0.08 s   |   2.74 s
+[TIMER]   高度图                             0.05 s   |   2.80 s
+[TIMER]   桌面区域                           0.01 s   |   2.81 s
+[TIMER]   颜色分割                           0.05 s   |   2.86 s
+[TIMER]   高度分割                           0.02 s   |   2.88 s
+[TIMER]   物体掩膜                           0.00 s   |   2.88 s
+[TIMER] look 合计                            2.96 s   |   2.96 s
+      paper region: 414965 px -- the workspace
+      paper height this frame: median -0.0092 (5-95% -0.031..0.006)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 691663 px
+      depth valid 100%
+      objects found: 9 (6 by colour + 3 by height)
+        object at (+0.014,+0.065) z 0.026 ( +37 mm)  20156 px
+        object at (-0.274,+0.387) z -0.009 (  +2 mm)  207459 px
+        object at (-0.310,+0.526) z -0.020 (  -9 mm)  963 px
+        object at (-0.385,+0.581) z -0.023 ( -12 mm)  787 px
+        object at (-0.185,+0.603) z -0.026 ( -15 mm)  133 px
+        object at (-0.428,+0.636) z -0.027 ( -16 mm)  334 px
+        object at (-0.293,+0.335) z 0.010 ( +21 mm)  11515 px
+        object at (-0.022,+0.422) z -0.006 (  +5 mm)  3040 px
+[TIMER]   存图到 /tmp                        0.07 s   |   3.03 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 1
+        (-0.022,+0.422)  3040 px
+[3/5] AnyGrasp
+[TIMER] AnyGrasp 就绪检查                    0.00 s   |   3.03 s
+[TIMER]   AnyGrasp 窗口 220px (2 候选)       0.63 s   |   3.66 s
+      window (700,508) 220px: 2 candidates, 0 on the object
+[TIMER]   AnyGrasp 窗口 300px (0 候选)       0.72 s   |   4.38 s
+      window (700,508) 300px: 0 candidates, 0 on the object
+[TIMER]   AnyGrasp 窗口 220px (26 候选)      0.53 s   |   4.92 s
+      window (700,508) 220px turned 90 deg: 26 candidates, 26 on the object
+      the crop had to be turned 90 deg for the model to answer
+      candidates total: 26  (1 object(s) answered)
+[TIMER] AnyGrasp 合计                        1.89 s   |   4.92 s
+[4/5] filter
+      passed geometry: 6
+        cand #  2  w= 45.7 mm  xy=(-0.020,+0.427)  height above table  -4.7 mm  [model pose, vertical]
+        cand #  2  w= 45.7 mm  xy=(-0.020,+0.427)  height above table  -4.7 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 20  w= 25.5 mm  xy=(-0.025,+0.381)  height above table  -3.9 mm  [model pose, vertical]
+        cand # 20  w= 25.5 mm  xy=(-0.025,+0.381)  height above table  -3.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 24  w= 39.0 mm  xy=(-0.027,+0.401)  height above table  -5.4 mm  [model pose, vertical]
+        cand # 24  w= 39.0 mm  xy=(-0.027,+0.401)  height above table  -5.4 mm  [model pose, vertical, fingers swapped 180 deg]
+        ( 10 rejected) outside the grasp frame
+        (  7 rejected) same grasp as a better-ranked candidate
+        (  2 rejected) z -0.022 outside -0.018..0.067
+        (  2 rejected) z -0.019 outside -0.018..0.067
+        (  1 rejected) z -0.020 outside -0.018..0.067
+        (  1 rejected) z -0.021 outside -0.018..0.067
+      cand #2: lift line has only +0.7 deg of joint room at +130 mm -- next candidate
+      timing: look 2.96 s   detect 1.89 s   select 0.58 s
+[TIMER] 选解 select (含 IK)                  0.58 s   |   5.50 s
+[TIMER]   其中 IK 合计                       0.57 s   (IK 调用 24 次)
+      candidate #20  width 26 mm  joint margin 0.49 rad
+      grasp centre (tool point) [-0.0255  0.3808  0.0069  3.1416  0.     -1.2708]
+      flange (Studio shows this) [-0.0255  0.3808  0.1678  3.1416  0.     -1.2708]
+      finger tip z -0.0089  (paper under it -0.0133, clears it by 4 mm)
+      finger tips  [ 0.0089  0.3914 -0.0089]  and  [-0.0599  0.3702 -0.0089]  (72 mm apart along tool Y)
+      lowest pad corner [ 0.0248  0.4144 -0.0089]  (paper there -0.0129; clearance +4.0 mm)
+      object surface z -0.0062  -> tips +2.6 mm below it (inside)
+      plan: model pose, vertical, fingers swapped 180 deg
+      pre-grasp flange          [-0.0255  0.3808  0.1978  3.1416  0.     -1.2708]
+      pre-grasp 30 mm above the grasp point (the descent distance is --descent-mm)
+      grasp target (-0.025,+0.381), descent 30 mm
+[5/5] move
+      pre-grasp 30 mm -> descent 30 mm (+0 mm past the planned point)
+      after the descent the lowest pad corner is +4.0 mm above the paper (floor is 4 mm)
+      pre-grasp flange z 0.1978  ok (>= 0.155)
+      grasp     flange z 0.1678  ok (>= 0.155)
+      movej_sync to the pre-grasp, speed 0.7
+      to the pre-grasp: tightest joint on the path is J2 (+12.2 deg from its limit at the start)
+      to the pre-grasp: wall +168 mm (need 20), mount face +58 mm (need 30) at (-0.050,+0.373,+0.321)
+[TIMER] 运动(movej):to the pre-grasp         1.81 s   |   7.30 s
+      arrived: tool [-0.0234  0.3792  0.0333]  flange [-0.024   0.3807  0.1942]
+      move_l down 30 mm, speed 0.25
+      descend: tool line: wall +168 mm (need 20), mount face +135 mm (need 30)
+[TIMER] 运动(move_l):descend                 0.51 s   |   7.94 s
+      at the grasp point: flange [-0.026   0.381   0.1662]
+[TIMER] 夹爪 disable/enable                  0.12 s   |   8.06 s
+      grasping at 10.0 N
+16:43:53 INFO    litegrip: 闭合 -0.9771 → 0.0296 rad（40.0 mm/s，74.0 mm，370+60 帧，堵转阈值 0.02723 rad，领先上限 0.00272/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶，力预算 0.900 Nm（kd 1.15），帧数上界 1909（兜底，见上））
+16:43:55 INFO    litegrip: 堵转：最近 5 次采样(0.25 s)净位移仅 0.02670 rad (< 0.02723)，停在 +0.00401 rad
+[TIMER] 夹爪 grasp (含保压 0.5s)             3.44 s   |  11.50 s
+      closing trace (~0.1 s apart): 74.0 71.8 69.0 66.1 63.2 60.4 57.5 54.7 51.8 48.9 46.0 43.1 40.2 37.2 34.5 31.6 28.7 25.9 23.0 20.1 17.2 14.4 11.4 8.6 5.9 3.8 2.7 2.1 1.9 1.9 1.9 1.8 1.8 1.8 1.8 1.7 mm
+      grasp result: GraspResult(ok=True, reached=False, stalled=True, state=GripperState(position_rad=0.005149919890135024, velocity_rad_s=0.0952380952380949, torque_nm=0.8766788766788771, temperature_mos=27, temperature_coil=25, error_code=1, timestamp=1795855436.4490473, position_mm=1.7933926766890809, force_n=8.766788766788771, fresh=True, data_age_s=1.623999560251832e-05), target_rad=0.029564, force_n=10.0, cycles=3, travel_guard=False, released=False, no_bite=False)
+      lifting 100 mm clear, straight up (Cartesian)
+      lift: tool line: wall +168 mm (need 20), mount face +105 mm (need 30)
+[TIMER] 运动(move_l):lift                    0.79 s   |  12.29 s
+      jaws during the lift: 1.6 1.5 1.2 1.0 0.8 0.6 0.4 0.3 0.1 mm
+      after the lift the jaws read 0.1 mm (empty if <= 1 mm)
+      EMPTY GRASP: the jaws are shut right after the lift -- nothing was caught
+[TIMER] 夹爪 disable/enable                  0.12 s   |  12.40 s
+16:43:57 INFO    litegrip: 张开 -0.0017 → -0.9778 rad（70.0 mm/s，71.7 mm，205+60 帧，堵转阈值 0.04765 rad，领先上限 0.05445/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶）
+[TIMER] 夹爪 open() -> 74mm                  1.36 s   |  13.76 s
+      open(): 2.3 -> 74.0 mm (work stroke 74, ok=True, reached=True, stalled=False)
+      moving home: tightest joint on the path is J6 (+7.1 deg from its limit at the start)
+      moving home: wall +167 mm (need 20), mount face +38 mm (need 30) at (-0.070,+0.367,+0.410)
+[TIMER] 运动(movej):moving home              1.76 s   |  15.52 s
+      empty grasp #1 -- retrying the same object with AnyGrasp, same 30 mm descent
+[cycle 2] capture
+[TIMER] ---------- 上一轮合计  15.53 s ----------
+[TIMER] ---------- cycle start ----------
+[TIMER]   丢 10 帧                           0.29 s   |   0.29 s
+[TIMER]   取 5 帧中值                        0.22 s   |   0.51 s
+[TIMER]   白纸区域                           0.05 s   |   0.56 s
+[TIMER]   平面拟合                           0.05 s   |   0.61 s
+[TIMER]   高度图                             0.04 s   |   0.65 s
+[TIMER]   桌面区域                           0.01 s   |   0.65 s
+[TIMER]   颜色分割                           0.06 s   |   0.71 s
+[TIMER]   高度分割                           0.02 s   |   0.73 s
+[TIMER]   物体掩膜                           0.00 s   |   0.74 s
+[TIMER] look 合计                            0.82 s   |   0.82 s
+      paper region: 407482 px -- the workspace
+      paper height this frame: median -0.0092 (5-95% -0.032..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 689256 px
+      depth valid 100%
+      objects found: 9 (7 by colour + 3 by height)
+        object at (+0.016,+0.064) z 0.025 ( +36 mm)  15163 px
+        object at (-0.369,+0.330) z 0.009 ( +20 mm)  149503 px
+        object at (-0.024,+0.363) z -0.001 ( +10 mm)  3731 px
+        object at (-0.341,+0.543) z -0.022 ( -11 mm)  308 px
+        object at (-0.392,+0.588) z -0.026 ( -15 mm)  173 px
+        object at (-0.185,+0.603) z -0.026 ( -15 mm)  133 px
+        object at (-0.429,+0.637) z -0.028 ( -17 mm)  305 px
+        object at (-0.293,+0.335) z 0.009 ( +20 mm)  11542 px
+[TIMER]   存图到 /tmp                        0.07 s   |   0.90 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 1
+        (-0.024,+0.363)  3731 px
+[3/5] AnyGrasp
+[TIMER] AnyGrasp 就绪检查                    0.00 s   |   0.90 s
+[TIMER]   AnyGrasp 窗口 220px (31 候选)      0.65 s   |   1.54 s
+      window (692,429) 220px: 31 candidates, 22 on the object
+      candidates total: 22  (1 object(s) answered)
+[TIMER] AnyGrasp 合计                        0.65 s   |   1.54 s
+[4/5] filter
+      the object at (-0.022,+0.422) is not on the paper any more -- choosing freely
+      passed geometry: 10
+        cand #  0  w= 50.6 mm  xy=(-0.023,+0.375)  height above table  -3.4 mm  [model pose, vertical]
+        cand #  0  w= 50.6 mm  xy=(-0.023,+0.375)  height above table  -3.4 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  5  w= 16.3 mm  xy=(-0.024,+0.358)  height above table   3.5 mm  [model pose, vertical]
+        cand #  5  w= 16.3 mm  xy=(-0.024,+0.358)  height above table   3.5 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  7  w= 23.8 mm  xy=(-0.024,+0.347)  height above table   3.6 mm  [model pose, vertical]
+        cand #  7  w= 23.8 mm  xy=(-0.024,+0.347)  height above table   3.6 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 11  w= 17.7 mm  xy=(-0.022,+0.336)  height above table   4.6 mm  [model pose, vertical]
+        cand # 11  w= 17.7 mm  xy=(-0.022,+0.336)  height above table   4.6 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 19  w= 14.3 mm  xy=(-0.021,+0.295)  height above table   3.0 mm  [model pose, vertical]
+        cand # 19  w= 14.3 mm  xy=(-0.021,+0.295)  height above table   3.0 mm  [model pose, vertical, fingers swapped 180 deg]
+        ( 17 rejected) same grasp as a better-ranked candidate
+      cand #0: lift line has only +2.4 deg of joint room at +130 mm -- next candidate
+      timing: look 0.82 s   detect 0.65 s   select 2.82 s
+[TIMER] 选解 select (含 IK)                  2.82 s   |   4.36 s
+[TIMER]   其中 IK 合计                       2.81 s   (IK 调用 18 次)
+      candidate #5  width 16 mm  joint margin 0.50 rad
+      grasp centre (tool point) [-0.0244  0.3576  0.0066 -3.1416  0.     -1.6199]
+      flange (Studio shows this) [-0.0244  0.3576  0.1674 -3.1416  0.     -1.6199]
+      finger tip z -0.0092  (paper under it -0.0138, clears it by 5 mm)
+      finger tips  [ 0.0115  0.3559 -0.0092]  and  [-0.0604  0.3594 -0.0092]  (72 mm apart along tool Y)
+      lowest pad corner [-0.0815  0.3777 -0.0092]  (paper there -0.0132; clearance +4.0 mm)
+      object surface z -0.0015  -> tips +7.7 mm below it (inside)
+      plan: model pose, vertical, fingers swapped 180 deg
+      pre-grasp flange          [-0.0244  0.3576  0.1974 -3.1416  0.     -1.6199]
+      pre-grasp 30 mm above the grasp point (the descent distance is --descent-mm)
+      a different object is the target now -- the retry ladder restarts at candidate #1
+      grasp target (-0.024,+0.358), descent 30 mm
+[5/5] move
+      pre-grasp 30 mm -> descent 30 mm (+0 mm past the planned point)
+      after the descent the lowest pad corner is +4.0 mm above the paper (floor is 4 mm)
+      pre-grasp flange z 0.1974  ok (>= 0.155)
+      grasp     flange z 0.1674  ok (>= 0.155)
+      movej_sync to the pre-grasp, speed 0.7
+      to the pre-grasp: tightest joint on the path is J2 (+12.2 deg from its limit at the start)
+      to the pre-grasp: wall +191 mm (need 20), mount face +72 mm (need 30) at (-0.012,+0.357,+0.324)
+[TIMER] 运动(movej):to the pre-grasp         1.76 s   |   6.12 s
+      arrived: tool [-0.0253  0.3543  0.033 ]  flange [-0.0252  0.3567  0.1939]
+      move_l down 30 mm, speed 0.25
+      descend: tool line: wall +191 mm (need 20), mount face +161 mm (need 30)
+[TIMER] 运动(move_l):descend                 0.55 s   |   6.68 s
+      at the grasp point: flange [-0.0238  0.3583  0.1673]
+[TIMER] 夹爪 disable/enable                  0.12 s   |   6.80 s
+      grasping at 10.0 N
+16:44:07 INFO    litegrip: 闭合 -0.9771 → 0.0296 rad（40.0 mm/s，74.0 mm，370+60 帧，堵转阈值 0.02723 rad，领先上限 0.00272/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶，力预算 0.900 Nm（kd 1.15），帧数上界 1909（兜底，见上））
+16:44:10 INFO    litegrip: 堵转：最近 5 次采样(0.25 s)净位移仅 0.02708 rad (< 0.02723)，停在 +0.00362 rad
+[TIMER] 夹爪 grasp (含保压 0.5s)             3.45 s   |  10.25 s
+      closing trace (~0.1 s apart): 74.0 71.8 68.9 66.0 63.1 60.2 57.4 54.4 51.7 48.8 45.9 42.9 40.2 37.2 34.3 31.5 28.7 25.7 23.0 19.9 17.2 14.4 11.4 8.7 5.9 4.0 3.0 2.3 1.9 1.9 1.9 1.9 1.9 1.8 1.8 1.8 mm
+      grasp result: GraspResult(ok=True, reached=False, stalled=True, state=GripperState(position_rad=0.004386968795300206, velocity_rad_s=0.0366300366300365, torque_nm=0.8376068376068382, temperature_mos=27, temperature_coil=25, error_code=1, timestamp=1795855450.7379787, position_mm=1.8494370125801474, force_n=8.376068376068382, fresh=True, data_age_s=2.4195993319153786e-05), target_rad=0.029564, force_n=10.0, cycles=3, travel_guard=False, released=False, no_bite=False)
+      lifting 100 mm clear, straight up (Cartesian)
+      lift: tool line: wall +191 mm (need 20), mount face +127 mm (need 30)
+[TIMER] 运动(move_l):lift                    0.82 s   |  11.07 s
+      jaws during the lift: 1.8 1.7 1.5 1.3 1.1 1.0 0.8 0.6 0.5 0.5 mm
+      after the lift the jaws read 0.5 mm (empty if <= 1 mm)
+      EMPTY GRASP: the jaws are shut right after the lift -- nothing was caught
+[TIMER] 夹爪 disable/enable                  0.12 s   |  11.19 s
+16:44:11 INFO    litegrip: 张开 -0.0067 → -0.9778 rad（70.0 mm/s，71.3 mm，204+60 帧，堵转阈值 0.04765 rad，领先上限 0.05445/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶）
+[TIMER] 夹爪 open() -> 74mm                  1.36 s   |  12.55 s
+      open(): 2.6 -> 74.0 mm (work stroke 74, ok=True, reached=True, stalled=False)
+      moving home: tightest joint on the path is J6 (+5.3 deg from its limit at the start)
+      moving home: wall +190 mm (need 20), mount face +45 mm (need 30) at (+0.001,+0.355,+0.422)
+      WARNING J6 passes within 5.3 deg of its limit -- a stall or a tracking error there latches that axis
+[TIMER] 运动(movej):moving home              1.73 s   |  14.28 s
+      empty grasp #1 -- retrying the same object with AnyGrasp, same 30 mm descent
+[cycle 3] capture
+[TIMER] ---------- 上一轮合计  14.29 s ----------
+[TIMER] ---------- cycle start ----------
+[TIMER]   丢 10 帧                           0.28 s   |   0.28 s
+[TIMER]   取 5 帧中值                        0.22 s   |   0.50 s
+[TIMER]   白纸区域                           0.06 s   |   0.55 s
+[TIMER]   平面拟合                           0.05 s   |   0.61 s
+[TIMER]   高度图                             0.04 s   |   0.65 s
+[TIMER]   桌面区域                           0.01 s   |   0.66 s
+[TIMER]   颜色分割                           0.06 s   |   0.72 s
+[TIMER]   高度分割                           0.02 s   |   0.74 s
+[TIMER]   物体掩膜                           0.00 s   |   0.75 s
+[TIMER] look 合计                            0.83 s   |   0.83 s
+      paper region: 406763 px -- the workspace
+      paper height this frame: median -0.0092 (5-95% -0.032..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 691128 px
+      depth valid 100%
+      objects found: 9 (7 by colour + 3 by height)
+        object at (+0.015,+0.065) z 0.026 ( +37 mm)  15141 px
+        object at (-0.319,+0.367) z -0.005 (  +6 mm)  146704 px
+        object at (-0.081,+0.334) z 0.002 ( +13 mm)  4369 px
+        object at (-0.342,+0.543) z -0.023 ( -12 mm)  227 px
+        object at (-0.390,+0.586) z -0.025 ( -14 mm)  136 px
+        object at (-0.185,+0.604) z -0.027 ( -16 mm)  130 px
+        object at (-0.428,+0.637) z -0.028 ( -17 mm)  316 px
+        object at (-0.293,+0.335) z 0.009 ( +20 mm)  11382 px
+[TIMER]   存图到 /tmp                        0.05 s   |   0.88 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 1
+        (-0.081,+0.334)  4369 px
+[3/5] AnyGrasp
+[TIMER] AnyGrasp 就绪检查                    0.00 s   |   0.88 s
+[TIMER]   AnyGrasp 窗口 220px (31 候选)      0.72 s   |   1.59 s
+      window (764,380) 220px: 31 candidates, 27 on the object
+      candidates total: 27  (1 object(s) answered)
+[TIMER] AnyGrasp 合计                        0.72 s   |   1.60 s
+[4/5] filter
+      the object at (-0.024,+0.363) is not on the paper any more -- choosing freely
+      passed geometry: 12
+        cand #  0  w= 49.7 mm  xy=(-0.081,+0.349)  height above table   1.7 mm  [model pose, vertical]
+        cand #  0  w= 49.7 mm  xy=(-0.081,+0.349)  height above table   1.7 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  2  w= 34.7 mm  xy=(-0.084,+0.330)  height above table   0.9 mm  [model pose, vertical]
+        cand #  2  w= 34.7 mm  xy=(-0.084,+0.330)  height above table   0.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  3  w= 44.6 mm  xy=(-0.084,+0.359)  height above table   0.6 mm  [model pose, vertical]
+        cand #  3  w= 44.6 mm  xy=(-0.084,+0.359)  height above table   0.6 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  6  w= 44.6 mm  xy=(-0.082,+0.319)  height above table   1.0 mm  [model pose, vertical]
+        cand #  6  w= 44.6 mm  xy=(-0.082,+0.319)  height above table   1.0 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 12  w= 37.0 mm  xy=(-0.079,+0.300)  height above table   6.0 mm  [model pose, vertical]
+        cand # 12  w= 37.0 mm  xy=(-0.079,+0.300)  height above table   6.0 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 21  w= 26.8 mm  xy=(-0.077,+0.289)  height above table   5.1 mm  [model pose, vertical]
+        cand # 21  w= 26.8 mm  xy=(-0.077,+0.289)  height above table   5.1 mm  [model pose, vertical, fingers swapped 180 deg]
+        ( 21 rejected) same grasp as a better-ranked candidate
+      cand #0: lift line has only +3.3 deg of joint room at +130 mm -- next candidate
+      timing: look 0.83 s   detect 0.72 s   select 1.46 s
+[TIMER] 选解 select (含 IK)                  1.46 s   |   3.06 s
+[TIMER]   其中 IK 合计                       1.44 s   (IK 调用 21 次)
+      candidate #2  width 35 mm  joint margin 0.64 rad
+      grasp centre (tool point) [-0.0842  0.3297  0.0062 -3.1416  0.     -1.6199]
+      flange (Studio shows this) [-0.0842  0.3297  0.1671 -3.1416  0.     -1.6199]
+      finger tip z -0.0096  (paper under it -0.0141, clears it by 5 mm)
+      finger tips  [-0.0483  0.3279 -0.0096]  and  [-0.1202  0.3315 -0.0096]  (72 mm apart along tool Y)
+      lowest pad corner [-0.1413  0.3497 -0.0096]  (paper there -0.0136; clearance +4.0 mm)
+      object surface z 0.0021  -> tips +11.6 mm below it (inside)
+      plan: model pose, vertical, fingers swapped 180 deg
+      pre-grasp flange          [-0.0842  0.3297  0.1971 -3.1416  0.     -1.6199]
+      pre-grasp 30 mm above the grasp point (the descent distance is --descent-mm)
+      a different object is the target now -- the retry ladder restarts at candidate #1
+      grasp target (-0.084,+0.330), descent 30 mm
+[5/5] move
+      pre-grasp 30 mm -> descent 30 mm (+0 mm past the planned point)
+      after the descent the lowest pad corner is +4.0 mm above the paper (floor is 4 mm)
+      pre-grasp flange z 0.1971  ok (>= 0.155)
+      grasp     flange z 0.1671  ok (>= 0.155)
+      movej_sync to the pre-grasp, speed 0.7
+      to the pre-grasp: tightest joint on the path is J2 (+12.2 deg from its limit at the start)
+      to the pre-grasp: wall +218 mm (need 20), mount face +102 mm (need 30) at (-0.051,+0.328,+0.317)
+[TIMER] 运动(movej):to the pre-grasp         1.72 s   |   4.78 s
+      arrived: tool [-0.0849  0.3271  0.0334]  flange [-0.0849  0.3289  0.1942]
+      move_l down 30 mm, speed 0.25
+      descend: tool line: wall +219 mm (need 20), mount face +188 mm (need 30)
+[TIMER] 运动(move_l):descend                 0.53 s   |   5.32 s
+      at the grasp point: flange [-0.0826  0.3306  0.166 ]
+[TIMER] 夹爪 disable/enable                  0.12 s   |   5.44 s
+      grasping at 10.0 N
+16:44:20 INFO    litegrip: 闭合 -0.9771 → 0.0296 rad（40.0 mm/s，74.0 mm，370+60 帧，堵转阈值 0.02723 rad，领先上限 0.00272/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶，力预算 0.900 Nm（kd 1.15），帧数上界 1909（兜底，见上））
+16:44:22 INFO    litegrip: 堵转：最近 5 次采样(0.25 s)净位移仅 0.02174 rad (< 0.02723)，停在 -0.29850 rad
+[TIMER] 夹爪 grasp (含保压 0.5s)             2.67 s   |   8.11 s
+      closing trace (~0.1 s apart): 74.0 71.8 69.0 66.1 63.4 60.4 57.6 54.8 51.8 48.8 46.0 43.1 40.2 37.4 34.5 31.6 28.7 26.3 25.0 24.3 24.0 23.9 23.9 23.8 23.7 23.6 23.6 23.6 mm
+      grasp result: GraspResult(ok=True, reached=False, stalled=True, state=GripperState(position_rad=-0.2920195315480285, velocity_rad_s=-0.0219780219780219, torque_nm=0.9108669108669112, temperature_mos=27, temperature_coil=25, error_code=1, timestamp=1795855462.8880122, position_mm=23.622661506259632, force_n=9.108669108669112, fresh=True, data_age_s=8.423399413004518e-05), target_rad=0.029564, force_n=10.0, cycles=3, travel_guard=False, released=False, no_bite=False)
+      lifting 100 mm clear, straight up (Cartesian)
+      lift: tool line: wall +219 mm (need 20), mount face +155 mm (need 30)
+[TIMER] 运动(move_l):lift                    0.74 s   |   8.86 s
+      jaws during the lift: 23.6 23.6 23.6 23.6 23.6 23.6 23.6 23.6 23.6 mm
+      after the lift the jaws read 23.6 mm (empty if <= 1 mm)
+      jaws went 74.0 -> 23.6 mm (+50.4 mm of travel)
+      not empty: the jaws never went below 23.6 mm -- the object is still between the pads
+      lifted -- object should be held
+      drop point (tool xy) (+0.410,+0.225)  height +0.222
+      already lifted clear on the grasp side -- no second lift
+      drop joints from place_pose.json: margin 0.64 rad (J6), J1 -8.4 -> -43.3 deg (swing 34.9 deg)
+      J1 only: -34.9 deg at radius 340 mm
+      J1 swing: tightest joint on the path is J6 (+17.2 deg from its limit at the start)
+      J1 swing: wall +209 mm (need 20), mount face +76 mm (need 30) at (+0.002,+0.328,+0.405)
+[TIMER] 运动(movej):J1 swing                 0.85 s   |   9.72 s
+      after the swing: tool (+0.121,+0.318,+0.137) azimuth +69.1 deg
+      movej_sync to the drop joints, speed 0.7
+      to the drop point: tightest joint on the path is J6 (+17.2 deg from its limit at the start)
+      to the drop point: wall +230 mm (need 20), mount face +100 mm (need 30) at (+0.121,+0.318,+0.352)
+[TIMER] 运动(movej):to the drop point        0.92 s   |  10.64 s
+      at the drop point: tool (+0.411,+0.223,+0.221)  (recorded +0.410,+0.225,+0.222)
+      at the drop: photographing the table with the object still in the jaws (hold 0.5 s)
+[TIMER]   丢 10 帧                           0.28 s   |  10.92 s
+[TIMER]   取 5 帧中值                        0.21 s   |  11.13 s
+[TIMER]   白纸区域                           0.05 s   |  11.19 s
+[TIMER]   平面拟合                           0.05 s   |  11.24 s
+[TIMER]   高度图                             0.04 s   |  11.29 s
+[TIMER]   桌面区域                           0.01 s   |  11.29 s
+[TIMER]   颜色分割                           0.05 s   |  11.34 s
+[TIMER]   高度分割                           0.02 s   |  11.36 s
+[TIMER]   物体掩膜                           0.00 s   |  11.37 s
+[TIMER] 投放位拍照 + 分割                    0.84 s   |  11.48 s
+[TIMER] 选落点                               0.00 s   |  11.48 s
+      drop spot (+0.076,+0.246) -- nearest object edge 161 mm (need 40), centre 1000 mm (clearance 100); boundary margin 60 mm (40 + 20 of the object's own half-width)
+      move_l straight to z +0.036 (pre-grasp height), pre-grasp orientation
+      to the drop spot: tool line: wall +303 mm (need 20), mount face +226 mm (need 30)
+[TIMER] 运动(move_l):to the drop spot        0.97 s   |  12.46 s
+      during the carry the jaws stayed at 23.6 mm or more -- the object held
+      opening the gripper -- the object falls back onto the paper
+[TIMER] 夹爪 disable/enable                  0.12 s   |  12.58 s
+16:44:27 INFO    litegrip: 张开 -0.2966 → -0.9778 rad（70.0 mm/s，50.0 mm，143+60 帧，堵转阈值 0.04765 rad，领先上限 0.05445/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶）
+[TIMER] 夹爪 open() -> 74mm                  1.04 s   |  13.62 s
+      open(): 24.0 -> 74.0 mm (work stroke 74, ok=True, reached=True, stalled=False)
+      (the first open reached the work stroke -- second open skipped)
+[TIMER] 夹爪等待到位 (74.0mm)                0.00 s   |  13.82 s
+      released, jaws at 74.0 mm
+      [探针] 臂出画于 s=0.80 ≈ 1.38 s；回程剩余 0.35 s，拍照+推理约需 1.6 s → 装不下
+      moving home to start the next cycle
+      moving home: tightest joint on the path is J2 (+12.2 deg from its limit at the target)
+      moving home: wall +292 mm (need 20), mount face +178 mm (need 30) at (+0.060,+0.246,+0.323)
+[TIMER] 运动(movej):moving home              1.52 s   |  15.39 s
+      next cycle solved at the drop point (0 candidates, 0.00 s of it after arriving home)
+[cycle 4] capture
+[TIMER] ---------- 上一轮合计  15.40 s ----------
+[TIMER] ---------- cycle start ----------
+      (frame + candidates taken at the drop point last cycle, with the object still in the jaws)
+[TIMER] look 合计                            0.00 s   |   0.00 s
+      paper region: 408340 px -- the workspace
+      paper height this frame: median -0.0099 (5-95% -0.032..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 687604 px
+      depth valid 100%
+      objects found: 8 (6 by colour + 2 by height)
+        object at (+0.086,+0.052) z 0.020 ( +31 mm)  4777 px
+        object at (-0.017,+0.074) z 0.035 ( +46 mm)  10351 px
+        object at (-0.374,+0.332) z 0.010 ( +21 mm)  105397 px
+        object at (-0.439,+0.163) z 0.030 ( +41 mm)  8381 px
+        object at (-0.185,+0.604) z -0.027 ( -16 mm)  128 px
+        object at (-0.429,+0.637) z -0.028 ( -17 mm)  297 px
+        object at (-0.293,+0.335) z 0.009 ( +20 mm)  11525 px
+        object at (-0.346,+0.460) z -0.008 (  +3 mm)  1548 px
+[TIMER]   存图到 /tmp                        0.06 s   |   0.07 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 0
+      nothing to pick -- looking again in 0.1s (Ctrl+C to stop)
+[cycle 5] capture
+[TIMER] ---------- 上一轮合计   0.17 s ----------
+[TIMER] ---------- cycle start ----------
+[TIMER]   丢 10 帧                           0.28 s   |   0.29 s
+[TIMER]   取 5 帧中值                        0.22 s   |   0.51 s
+[TIMER]   白纸区域                           0.06 s   |   0.57 s
+[TIMER]   平面拟合                           0.08 s   |   0.65 s
+[TIMER]   高度图                             0.04 s   |   0.69 s
+[TIMER]   桌面区域                           0.01 s   |   0.70 s
+[TIMER]   颜色分割                           0.07 s   |   0.77 s
+[TIMER]   高度分割                           0.02 s   |   0.79 s
+[TIMER]   物体掩膜                           0.00 s   |   0.79 s
+[TIMER] look 合计                            0.87 s   |   0.87 s
+      paper region: 406525 px -- the workspace
+      paper height this frame: median -0.0095 (5-95% -0.033..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 689705 px
+      depth valid 100%
+      objects found: 9 (7 by colour + 3 by height)
+        object at (+0.015,+0.065) z 0.026 ( +37 mm)  15205 px
+        object at (-0.369,+0.328) z 0.010 ( +21 mm)  149324 px
+        object at (+0.033,+0.240) z 0.010 ( +21 mm)  4421 px
+        object at (-0.340,+0.550) z -0.027 ( -16 mm)  368 px
+        object at (-0.388,+0.582) z -0.024 ( -13 mm)  362 px
+        object at (-0.185,+0.604) z -0.027 ( -16 mm)  131 px
+        object at (-0.429,+0.637) z -0.028 ( -17 mm)  321 px
+        object at (-0.293,+0.335) z 0.009 ( +20 mm)  11445 px
+[TIMER]   存图到 /tmp                        0.05 s   |   0.92 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 1
+        (+0.033,+0.240)  4421 px
+[3/5] AnyGrasp
+[TIMER] AnyGrasp 就绪检查                    0.00 s   |   0.92 s
+[TIMER]   AnyGrasp 窗口 220px (38 候选)      0.63 s   |   1.55 s
+      window (590,273) 220px: 38 candidates, 37 on the object
+      candidates total: 37  (1 object(s) answered)
+[TIMER] AnyGrasp 合计                        0.63 s   |   1.56 s
+[4/5] filter
+      passed geometry: 16
+        cand #  0  w= 42.1 mm  xy=(+0.030,+0.248)  height above table  10.9 mm  [model pose, vertical]
+        cand #  0  w= 42.1 mm  xy=(+0.030,+0.248)  height above table  10.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  3  w= 47.7 mm  xy=(+0.028,+0.258)  height above table   6.8 mm  [model pose, vertical]
+        cand #  3  w= 47.7 mm  xy=(+0.028,+0.258)  height above table   6.8 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  8  w= 47.0 mm  xy=(+0.032,+0.237)  height above table   8.9 mm  [model pose, vertical]
+        cand #  8  w= 47.0 mm  xy=(+0.032,+0.237)  height above table   8.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 10  w= 39.5 mm  xy=(+0.034,+0.268)  height above table   5.6 mm  [model pose, vertical]
+        cand # 10  w= 39.5 mm  xy=(+0.034,+0.268)  height above table   5.6 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 13  w= 30.7 mm  xy=(+0.035,+0.225)  height above table  15.9 mm  [model pose, vertical]
+        cand # 13  w= 30.7 mm  xy=(+0.035,+0.225)  height above table  15.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 21  w= 29.4 mm  xy=(+0.034,+0.213)  height above table  13.9 mm  [model pose, vertical]
+        cand # 21  w= 29.4 mm  xy=(+0.034,+0.213)  height above table  13.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 25  w= 33.8 mm  xy=(+0.040,+0.203)  height above table  14.0 mm  [model pose, vertical]
+        cand # 25  w= 33.8 mm  xy=(+0.040,+0.203)  height above table  14.0 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 35  w= 36.7 mm  xy=(+0.044,+0.190)  height above table  10.8 mm  [model pose, vertical]
+        cand # 35  w= 36.7 mm  xy=(+0.044,+0.190)  height above table  10.8 mm  [model pose, vertical, fingers swapped 180 deg]
+        ( 29 rejected) same grasp as a better-ranked candidate
+      trying the 6 most distinct candidates first (12 frames); the rest only if none of them works
+      timing: look 0.87 s   detect 0.63 s   select 0.97 s
+[TIMER] 选解 select (含 IK)                  0.97 s   |   2.53 s
+[TIMER]   其中 IK 合计                       0.96 s   (IK 调用 12 次)
+      candidate #0  width 42 mm  joint margin 0.65 rad
+      grasp centre (tool point) [ 0.03    0.2478  0.0043 -3.1416  0.     -1.6199]
+      flange (Studio shows this) [ 0.03    0.2478  0.1651 -3.1416  0.     -1.6199]
+      finger tip z -0.0115  (paper under it -0.0161, clears it by 5 mm)
+      finger tips  [ 0.066   0.246  -0.0115]  and  [-0.006   0.2496 -0.0115]  (72 mm apart along tool Y)
+      lowest pad corner [-0.0271  0.2678 -0.0115]  (paper there -0.0155; clearance +4.0 mm)
+      object surface z 0.0095  -> tips +21.0 mm below it (inside)
+      plan: model pose, vertical, fingers swapped 180 deg
+      pre-grasp flange          [ 0.03    0.2478  0.1951 -3.1416  0.     -1.6199]
+      pre-grasp 30 mm above the grasp point (the descent distance is --descent-mm)
+      grasp target (+0.030,+0.248), descent 30 mm
+[5/5] move
+      pre-grasp 30 mm -> descent 30 mm (+0 mm past the planned point)
+      after the descent the lowest pad corner is +4.0 mm above the paper (floor is 4 mm)
+      pre-grasp flange z 0.1951  ok (>= 0.155)
+      grasp     flange z 0.1651  ok (>= 0.155)
+      movej_sync to the pre-grasp, speed 0.7
+      to the pre-grasp: tightest joint on the path is J2 (+12.2 deg from its limit at the start)
+      to the pre-grasp: wall +291 mm (need 20), mount face +176 mm (need 30) at (+0.024,+0.248,+0.323)
+[TIMER] 运动(movej):to the pre-grasp         1.53 s   |   4.06 s
+      arrived: tool [0.0316 0.2445 0.0311]  flange [0.0309 0.2467 0.192 ]
+      move_l down 30 mm, speed 0.25
+      descend: tool line: wall +301 mm (need 20), mount face +262 mm (need 30)
+[TIMER] 运动(move_l):descend                 0.60 s   |   4.78 s
+      at the grasp point: flange [0.0294 0.2484 0.1648]
+[TIMER] 夹爪 disable/enable                  0.12 s   |   4.90 s
+      grasping at 10.0 N
+16:44:35 INFO    litegrip: 闭合 -0.9771 → 0.0296 rad（40.0 mm/s，74.0 mm，370+60 帧，堵转阈值 0.02723 rad，领先上限 0.00272/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶，力预算 0.900 Nm（kd 1.15），帧数上界 1909（兜底，见上））
+      [JawWatch] sample 31.7 mm is NOT current (fresh=False, age=56 ms) -- not evidence the object is held
+16:44:37 INFO    litegrip: 堵转：最近 5 次采样(0.25 s)净位移仅 0.02022 rad (< 0.02723)，停在 -0.31147 rad
+[TIMER] 夹爪 grasp (含保压 0.5s)             2.72 s   |   7.62 s
+      closing trace (~0.1 s apart): 74.0 71.8 68.9 66.0 63.2 60.2 57.5 54.5 51.8 48.7 45.9 43.0 40.2 37.3 34.4 31.7 28.8 26.8 25.8 25.4 25.0 25.0 25.0 25.0 25.0 25.0 25.0 25.0 mm
+      grasp result: GraspResult(ok=True, reached=False, stalled=True, state=GripperState(position_rad=-0.31033035782406415, velocity_rad_s=0.0219780219780219, torque_nm=0.8034188034188041, temperature_mos=27, temperature_coil=25, error_code=1, timestamp=1795855477.9588778, position_mm=24.96772556764523, force_n=8.034188034188041, fresh=True, data_age_s=1.422403147444129e-05), target_rad=0.029564, force_n=10.0, cycles=3, travel_guard=False, released=False, no_bite=False)
+      lifting 100 mm clear, straight up (Cartesian)
+      lift: tool line: wall +301 mm (need 20), mount face +232 mm (need 30)
+[TIMER] 运动(move_l):lift                    0.87 s   |   8.49 s
+      jaws during the lift: 25.0 24.9 24.9 24.9 24.9 24.9 24.9 24.8 24.7 24.5 mm
+      after the lift the jaws read 24.5 mm (empty if <= 1 mm)
+      jaws went 74.0 -> 25.0 mm (+49.0 mm of travel)
+      not empty: the jaws never went below 24.5 mm -- the object is still between the pads
+      lifted -- object should be held
+      drop point (tool xy) (+0.410,+0.225)  height +0.222
+      already lifted clear on the grasp side -- no second lift
+      drop joints from place_pose.json: margin 0.64 rad (J6), J1 +9.5 -> -43.3 deg (swing 52.8 deg)
+      J1 only: -52.8 deg at radius 251 mm
+      J1 swing: tightest joint on the path is J6 (+12.0 deg from its limit at the start)
+      J1 swing: wall +300 mm (need 20), mount face +147 mm (need 30) at (+0.024,+0.248,+0.423)
+[TIMER] 运动(movej):J1 swing                 1.08 s   |   9.58 s
+      after the swing: tool (+0.219,+0.124,+0.135) azimuth +29.5 deg
+      movej_sync to the drop joints, speed 0.7
+      to the drop point: tightest joint on the path is J6 (+12.0 deg from its limit at the start)
+      to the drop point: wall +421 mm (need 20), mount face +206 mm (need 30) at (+0.285,+0.192,+0.393)
+[TIMER] 运动(movej):to the drop point        0.66 s   |  10.24 s
+      at the drop point: tool (+0.411,+0.224,+0.222)  (recorded +0.410,+0.225,+0.222)
+      at the drop: photographing the table with the object still in the jaws (hold 0.5 s)
+[TIMER]   丢 10 帧                           0.29 s   |  10.53 s
+[TIMER]   取 5 帧中值                        0.21 s   |  10.74 s
+[TIMER]   白纸区域                           0.05 s   |  10.80 s
+[TIMER]   平面拟合                           0.05 s   |  10.85 s
+[TIMER]   高度图                             0.04 s   |  10.89 s
+[TIMER]   桌面区域                           0.01 s   |  10.90 s
+[TIMER]   颜色分割                           0.05 s   |  10.95 s
+[TIMER]   高度分割                           0.02 s   |  10.97 s
+[TIMER]   物体掩膜                           0.00 s   |  10.97 s
+[TIMER] 投放位拍照 + 分割                    0.80 s   |  11.04 s
+[TIMER] 选落点                               0.00 s   |  11.05 s
+      drop spot (-0.097,+0.282) -- nearest object edge 132 mm (need 40), centre 1000 mm (clearance 100); boundary margin 61 mm (40 + 21 of the object's own half-width)
+      move_l straight to z +0.034 (pre-grasp height), pre-grasp orientation
+      to the drop spot: tool line: wall +267 mm (need 20), mount face +226 mm (need 30)
+[TIMER] 运动(move_l):to the drop spot        1.21 s   |  12.26 s
+      during the carry the jaws stayed at 23.7 mm or more -- the object held
+      opening the gripper -- the object falls back onto the paper
+[TIMER] 夹爪 disable/enable                  0.12 s   |  12.38 s
+16:44:42 INFO    litegrip: 张开 -0.3145 → -0.9778 rad（70.0 mm/s，48.7 mm，139+60 帧，堵转阈值 0.04765 rad，领先上限 0.05445/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶）
+[TIMER] 夹爪 open() -> 74mm                  1.02 s   |  13.40 s
+      open(): 25.2 -> 74.0 mm (work stroke 74, ok=True, reached=True, stalled=False)
+      (the first open reached the work stroke -- second open skipped)
+[TIMER] 夹爪等待到位 (74.0mm)                0.00 s   |  13.60 s
+      released, jaws at 74.0 mm
+      [探针] 臂出画于 s=0.80 ≈ 1.22 s；回程剩余 0.30 s，拍照+推理约需 1.6 s → 装不下
+      moving home to start the next cycle
+      moving home: tightest joint on the path is J2 (+12.2 deg from its limit at the target)
+      moving home: wall +260 mm (need 20), mount face +149 mm (need 30) at (-0.066,+0.280,+0.315)
+[TIMER] 运动(movej):moving home              1.62 s   |  15.26 s
+      next cycle solved at the drop point (0 candidates, 0.00 s of it after arriving home)
+[cycle 6] capture
+[TIMER] ---------- 上一轮合计  15.27 s ----------
+[TIMER] ---------- cycle start ----------
+      (frame + candidates taken at the drop point last cycle, with the object still in the jaws)
+[TIMER] look 合计                            0.00 s   |   0.00 s
+      paper region: 407900 px -- the workspace
+      paper height this frame: median -0.0096 (5-95% -0.032..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 689185 px
+      depth valid 100%
+      objects found: 7 (5 by colour + 2 by height)
+        object at (+0.086,+0.052) z 0.020 ( +31 mm)  4757 px
+        object at (-0.018,+0.074) z 0.035 ( +46 mm)  10441 px
+        object at (-0.385,+0.305) z 0.013 ( +24 mm)  118023 px
+        object at (-0.185,+0.604) z -0.026 ( -15 mm)  126 px
+        object at (-0.428,+0.637) z -0.027 ( -16 mm)  303 px
+        object at (-0.293,+0.335) z 0.009 ( +20 mm)  11522 px
+        object at (-0.346,+0.460) z -0.008 (  +3 mm)  1507 px
+[TIMER]   存图到 /tmp                        0.05 s   |   0.05 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 0
+      nothing to pick -- looking again in 0.1s (Ctrl+C to stop)
+[cycle 7] capture
+[TIMER] ---------- 上一轮合计   0.15 s ----------
+[TIMER] ---------- cycle start ----------
+[TIMER]   丢 10 帧                           0.28 s   |   0.29 s
+[TIMER]   取 5 帧中值                        0.22 s   |   0.50 s
+[TIMER]   白纸区域                           0.06 s   |   0.56 s
+[TIMER]   平面拟合                           0.05 s   |   0.61 s
+[TIMER]   高度图                             0.05 s   |   0.66 s
+[TIMER]   桌面区域                           0.01 s   |   0.67 s
+[TIMER]   颜色分割                           0.05 s   |   0.72 s
+[TIMER]   高度分割                           0.02 s   |   0.74 s
+[TIMER]   物体掩膜                           0.01 s   |   0.75 s
+[TIMER] look 合计                            0.82 s   |   0.82 s
+      paper region: 407126 px -- the workspace
+      paper height this frame: median -0.0096 (5-95% -0.032..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.4 deg, table 692082 px
+      depth valid 100%
+      objects found: 9 (7 by colour + 3 by height)
+        object at (+0.017,+0.064) z 0.026 ( +37 mm)  15096 px
+        object at (-0.302,+0.376) z -0.007 (  +4 mm)  162516 px
+        object at (-0.098,+0.287) z 0.006 ( +17 mm)  4080 px
+        object at (-0.342,+0.543) z -0.023 ( -12 mm)  313 px
+        object at (-0.386,+0.580) z -0.022 ( -11 mm)  244 px
+        object at (-0.185,+0.604) z -0.027 ( -16 mm)  131 px
+        object at (-0.428,+0.637) z -0.028 ( -17 mm)  316 px
+        object at (-0.293,+0.335) z 0.009 ( +20 mm)  11402 px
+[TIMER]   存图到 /tmp                        0.05 s   |   0.88 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 1
+        (-0.098,+0.287)  4080 px
+[3/5] AnyGrasp
+[TIMER] AnyGrasp 就绪检查                    0.00 s   |   0.88 s
+[TIMER]   AnyGrasp 窗口 220px (46 候选)      0.76 s   |   1.64 s
+      window (779,313) 220px: 46 candidates, 40 on the object
+      candidates total: 40  (1 object(s) answered)
+[TIMER] AnyGrasp 合计                        0.76 s   |   1.64 s
+[4/5] filter
+      passed geometry: 12
+        cand #  0  w= 48.0 mm  xy=(-0.100,+0.292)  height above table   4.9 mm  [model pose, vertical]
+        cand #  0  w= 48.0 mm  xy=(-0.100,+0.292)  height above table   4.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  2  w= 42.8 mm  xy=(-0.093,+0.299)  height above table   4.9 mm  [model pose, vertical]
+        cand #  2  w= 42.8 mm  xy=(-0.093,+0.299)  height above table   4.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  5  w= 47.6 mm  xy=(-0.099,+0.281)  height above table   7.0 mm  [model pose, vertical]
+        cand #  5  w= 47.6 mm  xy=(-0.099,+0.281)  height above table   7.0 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand #  9  w= 46.7 mm  xy=(-0.101,+0.308)  height above table   4.3 mm  [model pose, vertical]
+        cand #  9  w= 46.7 mm  xy=(-0.101,+0.308)  height above table   4.3 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 12  w= 28.5 mm  xy=(-0.101,+0.262)  height above table  10.9 mm  [model pose, vertical]
+        cand # 12  w= 28.5 mm  xy=(-0.101,+0.262)  height above table  10.9 mm  [model pose, vertical, fingers swapped 180 deg]
+        cand # 37  w= 34.2 mm  xy=(-0.103,+0.250)  height above table  10.3 mm  [model pose, vertical]
+        cand # 37  w= 34.2 mm  xy=(-0.103,+0.250)  height above table  10.3 mm  [model pose, vertical, fingers swapped 180 deg]
+        ( 34 rejected) same grasp as a better-ranked candidate
+      timing: look 0.82 s   detect 0.76 s   select 0.06 s
+[TIMER] 选解 select (含 IK)                  0.06 s   |   1.70 s
+[TIMER]   其中 IK 合计                       0.04 s   (IK 调用 10 次)
+      candidate #0  width 48 mm  joint margin 0.62 rad
+      grasp centre (tool point) [-0.1004  0.2916  0.0055 -3.1416  0.     -1.6199]
+      flange (Studio shows this) [-0.1004  0.2916  0.1664 -3.1416  0.     -1.6199]
+      finger tip z -0.0102  (paper under it -0.0148, clears it by 5 mm)
+      finger tips  [-0.0644  0.2898 -0.0102]  and  [-0.1363  0.2934 -0.0102]  (72 mm apart along tool Y)
+      lowest pad corner [-0.1575  0.3116 -0.0102]  (paper there -0.0142; clearance +4.0 mm)
+      object surface z 0.0064  -> tips +16.7 mm below it (inside)
+      plan: model pose, vertical, fingers swapped 180 deg
+      pre-grasp flange          [-0.1004  0.2916  0.1964 -3.1416  0.     -1.6199]
+      pre-grasp 30 mm above the grasp point (the descent distance is --descent-mm)
+      grasp target (-0.100,+0.292), descent 30 mm
+[5/5] move
+      pre-grasp 30 mm -> descent 30 mm (+0 mm past the planned point)
+      after the descent the lowest pad corner is +4.0 mm above the paper (floor is 4 mm)
+      pre-grasp flange z 0.1964  ok (>= 0.155)
+      grasp     flange z 0.1664  ok (>= 0.155)
+      movej_sync to the pre-grasp, speed 0.7
+      to the pre-grasp: tightest joint on the path is J2 (+12.2 deg from its limit at the start)
+      to the pre-grasp: wall +256 mm (need 20), mount face +137 mm (need 30) at (-0.081,+0.291,+0.321)
+[TIMER] 运动(movej):to the pre-grasp         1.65 s   |   3.35 s
+      arrived: tool [-0.0989  0.2899  0.0326]  flange [-0.0998  0.2913  0.1935]
+      move_l down 30 mm, speed 0.25
+      descend: tool line: wall +257 mm (need 20), mount face +221 mm (need 30)
+[TIMER] 运动(move_l):descend                 0.51 s   |   3.99 s
+      at the grasp point: flange [-0.1002  0.292   0.1648]
+[TIMER] 夹爪 disable/enable                  0.12 s   |   4.11 s
+      grasping at 10.0 N
+16:44:49 INFO    litegrip: 闭合 -0.9771 → 0.0296 rad（40.0 mm/s，74.0 mm，370+60 帧，堵转阈值 0.02723 rad，领先上限 0.00272/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶，力预算 0.900 Nm（kd 1.15），帧数上界 1909（兜底，见上））
+16:44:51 INFO    litegrip: 堵转：最近 5 次采样(0.25 s)净位移仅 0.02365 rad (< 0.02723)，停在 -0.31033 rad
+[TIMER] 夹爪 grasp (含保压 0.5s)             2.61 s   |   6.71 s
+      closing trace (~0.1 s apart): 74.0 71.8 68.9 66.0 63.2 60.3 57.5 54.5 51.8 48.8 45.9 43.0 40.1 37.3 34.4 31.4 28.6 26.2 25.2 25.0 24.9 24.9 24.9 24.9 24.9 24.9 24.9 24.8 mm
+      grasp result: GraspResult(ok=True, reached=False, stalled=True, state=GripperState(position_rad=-0.3084229800869771, velocity_rad_s=0.1245421245421241, torque_nm=0.8962148962148966, temperature_mos=27, temperature_coil=25, error_code=1, timestamp=1795855492.4714668, position_mm=24.827614727917563, force_n=8.962148962148966, fresh=True, data_age_s=5.587900523096323e-05), target_rad=0.029564, force_n=10.0, cycles=3, travel_guard=False, released=False, no_bite=False)
+      lifting 100 mm clear, straight up (Cartesian)
+      lift: tool line: wall +257 mm (need 20), mount face +191 mm (need 30)
+[TIMER] 运动(move_l):lift                    0.72 s   |   7.44 s
+      jaws during the lift: 24.6 24.5 24.4 24.2 24.2 24.1 24.1 24.1 24.1 mm
+      after the lift the jaws read 24.1 mm (empty if <= 1 mm)
+      jaws went 74.0 -> 24.8 mm (+49.2 mm of travel)
+      not empty: the jaws never went below 24.1 mm -- the object is still between the pads
+      lifted -- object should be held
+      drop point (tool xy) (+0.410,+0.225)  height +0.222
+      already lifted clear on the grasp side -- no second lift
+      drop joints from place_pose.json: margin 0.64 rad (J6), J1 +37.0 -> -43.3 deg (swing 80.3 deg)
+      J1 only: -80.3 deg at radius 309 mm
+      J1 swing: tightest joint on the path is J6 (+16.1 deg from its limit at the start)
+      J1 swing: wall +240 mm (need 20), mount face +106 mm (need 30) at (+0.005,+0.294,+0.411)
+[TIMER] 运动(movej):J1 swing                 1.41 s   |   8.85 s
+      after the swing: tool (+0.272,+0.145,+0.136) azimuth +28.1 deg
+      movej_sync to the drop joints, speed 0.7
+      to the drop point: tightest joint on the path is J6 (+16.1 deg from its limit at the start)
+      to the drop point: wall +421 mm (need 20), mount face +206 mm (need 30) at (+0.285,+0.192,+0.393)
+[TIMER] 运动(movej):to the drop point        0.90 s   |   9.75 s
+      at the drop point: tool (+0.411,+0.223,+0.223)  (recorded +0.410,+0.225,+0.222)
+      at the drop: photographing the table with the object still in the jaws (hold 0.5 s)
+[TIMER]   丢 10 帧                           0.27 s   |  10.03 s
+[TIMER]   取 5 帧中值                        0.21 s   |  10.24 s
+[TIMER]   白纸区域                           0.05 s   |  10.29 s
+[TIMER]   平面拟合                           0.07 s   |  10.37 s
+[TIMER]   高度图                             0.07 s   |  10.44 s
+[TIMER]   桌面区域                           0.01 s   |  10.45 s
+[TIMER]   颜色分割                           0.05 s   |  10.49 s
+[TIMER]   高度分割                           0.02 s   |  10.51 s
+[TIMER]   物体掩膜                           0.00 s   |  10.52 s
+[TIMER] 投放位拍照 + 分割                    0.82 s   |  10.57 s
+[TIMER] 选落点                               0.00 s   |  10.58 s
+      drop spot (+0.171,+0.233) -- nearest object edge 85 mm (need 40), centre 1000 mm (clearance 100); boundary margin 64 mm (40 + 24 of the object's own half-width)
+      move_l straight to z +0.036 (pre-grasp height), pre-grasp orientation
+      to the drop spot: tool line: wall +316 mm (need 20), mount face +226 mm (need 30)
+[TIMER] 运动(move_l):to the drop spot        0.95 s   |  11.52 s
+      during the carry the jaws stayed at 24.1 mm or more -- the object held
+      opening the gripper -- the object falls back onto the paper
+[TIMER] 夹爪 disable/enable                  0.12 s   |  11.64 s
+16:44:57 INFO    litegrip: 张开 0.0441 → -0.9778 rad（70.0 mm/s，75.1 mm，214+60 帧，堵转阈值 0.04765 rad，领先上限 0.05445/0.00953 rad，标定行程 [-1.1412, 0.0296] 封顶）
+[TIMER] 夹爪 open() -> 74mm                  1.41 s   |  13.05 s
+      open(): -1.1 -> 74.0 mm (work stroke 74, ok=True, reached=True, stalled=False)
+      (the first open reached the work stroke -- second open skipped)
+[TIMER] 夹爪等待到位 (74.0mm)                0.00 s   |  13.25 s
+      released, jaws at 74.0 mm
+      [探针] 臂出画于 s=0.82 ≈ 1.34 s；回程剩余 0.28 s，拍照+推理约需 1.6 s → 装不下
+      moving home to start the next cycle
+      moving home: tightest joint on the path is J2 (+12.2 deg from its limit at the target)
+      moving home: wall +290 mm (need 20), mount face +190 mm (need 30) at (+0.135,+0.235,+0.314)
+[TIMER] 运动(movej):moving home              1.59 s   |  14.88 s
+      next cycle solved at the drop point (0 candidates, 0.00 s of it after arriving home)
+[cycle 8] capture
+[TIMER] ---------- 上一轮合计  14.89 s ----------
+[TIMER] ---------- cycle start ----------
+      (frame + candidates taken at the drop point last cycle, with the object still in the jaws)
+[TIMER] look 合计                            0.00 s   |   0.00 s
+      paper region: 409921 px -- the workspace
+      paper height this frame: median -0.0101 (5-95% -0.032..0.005)  -- depth chain, expected -0.011; the FLOOR uses the calibrated arm plane, not this
+      grasp frame 1 (fixed): x -0.204..+0.245 y +0.153..+0.430
+      paper plane: residual 2.4 mm, tilt 5.5 deg, table 682496 px
+      depth valid 100%
+      objects found: 7 (5 by colour + 2 by height)
+        object at (+0.086,+0.052) z 0.020 ( +31 mm)  4829 px
+        object at (-0.017,+0.074) z 0.035 ( +46 mm)  10634 px
+        object at (-0.382,+0.304) z 0.012 ( +23 mm)  122930 px
+        object at (-0.185,+0.604) z -0.027 ( -16 mm)  125 px
+        object at (-0.429,+0.637) z -0.029 ( -18 mm)  297 px
+        object at (-0.292,+0.335) z 0.009 ( +20 mm)  11610 px
+        object at (-0.346,+0.460) z -0.009 (  +2 mm)  1635 px
+[TIMER]   存图到 /tmp                        0.05 s   |   0.05 s
+      frame saved to /tmp/pick_last_{raw,capture}.png + _depth.npy
+      pickable objects in the marked area: 0
+      nothing to pick -- looking again in 0.1s (Ctrl+C to stop)
+[cycle 9] capture
+[TIMER] ---------- 上一轮合计   0.15 s ----------
+[TIMER] ---------- cycle start ----------
+[TIMER]   丢 10 帧                           0.29 s   |   0.29 s

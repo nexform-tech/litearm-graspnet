@@ -1,0 +1,43 @@
+{
+  "note": "Park / ready pose, 2026-11-18. Folded UP so the whole gripper is above the camera frame: flange projects to v=-665 px, fingertip to v=-109 px (image is 720 tall), so the capture sees a clean sheet. Every joint keeps >0.21 rad of margin.",
+  "q_rad": [
+    0.072875,
+    -1.514974,
+    0.034624,
+    -2.217592,
+    -0.008567,
+    -1.111574,
+    -0.1063
+  ],
+  "recorded_flange_pose": {
+    "xyz_m": [
+      0.003505,
+      -0.058558,
+      0.35198
+    ],
+    "rpy_rad": [
+      -2.870093,
+      1.324346,
+      -1.342235
+    ]
+  },
+  "tool_axis_base": [
+    0.0495,
+    0.9707,
+    -0.235
+  ],
+  "tool_tip_base_m": [
+    0.012252,
+    0.1129,
+    0.310467
+  ],
+  "joint_margins_rad": [
+    2.737,
+    0.213,
+    2.775,
+    0.854,
+    2.801,
+    0.442,
+    1.447
+  ]
+}

@@ -1,0 +1,65 @@
+digraph main_loop {
+  graph [rankdir=TB, fontname="Noto Sans CJK SC", fontsize=16,
+         label="AnyGrasp 抓取主循环（real_pick_anygrasp_only.py）", labelloc=t,
+         nodesep=0.4, ranksep=0.45, bgcolor=white];
+  node  [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC",
+         fontsize=11, fillcolor="#f7f7f7", color="#666666", penwidth=1.2];
+  edge  [fontname="Noto Sans CJK SC", fontsize=9, color="#555555",
+         arrowsize=0.7];
+
+  start  [label="启动\n连接机械臂 → reset/clear_faults → enable\nmovej 回 Home\n开相机（常开）+ 夹爪 + AIGC 客户端", fillcolor="#dbe9f6"];
+  loop   [label="[cycle N] 在 Home 拍照\ncapture + 分割 + 平面拟合", fillcolor="#dbe9f6"];
+  blobs  [shape=diamond, label="pickable_blobs()\n纸上还有可夹物体？", fillcolor="#fff4d6"];
+  idle   [label="空闲：打印对象数\nsleep 0.1 s\n连续 3 次空 → 回 Home", fillcolor="#eeeeee"];
+  det    [label="[3/5] AnyGrasp\n每个物体一个窗口（150/220/300 px 阶梯）\n4× 上采样 → 候选按模型名次交错", fillcolor="#e8f0e8"];
+  sel    [shape=diamond, label="[4/5] select_grasp()\n有候选通过全部闸门？", fillcolor="#fff4d6"];
+  empty1 [label="打印拒绝原因直方图\nsleep 0.1 s 再看", fillcolor="#eeeeee"];
+  plan   [label="预抓取：movej_sync 到 q_pre\n（无解则 move_l）", fillcolor="#e8f0e8"];
+  down   [label="张爪到 want_mm\nmove_l 下降 30 mm", fillcolor="#e8f0e8"];
+  close  [label="disable/enable 重置驱动\ngrasp(10 N, hold 0.5 s)\n记录闭合曲线", fillcolor="#f6e8e8"];
+  d1     [shape=diamond, label="判空 A：\n开度 ≤1.0 mm\n或 力 <6.0 N？", fillcolor="#fff4d6"];
+  lift   [label="抬回预抓取\n再读一次开度", fillcolor="#e8f0e8"];
+  d2     [shape=diamond, label="判空 B：\n抬升后开度 ≤1.0 mm？", fillcolor="#fff4d6"];
+  watch  [label="原地观察 0.3 s\n每 0.1 s 读开度", fillcolor="#e8f0e8"];
+  d3     [shape=diamond, label="判空 C：\n观察窗内降到 ≤1.0 mm？", fillcolor="#fff4d6"];
+  fail   [label="open_wide() + 回 Home\nreturn \"retry\"\nmisses += 1（每 3 次换下一候选）", fillcolor="#f6d6d6"];
+  carry  [label="抬升 100 mm\nJ1 单独转\n六轴 movej 到投放构型", fillcolor="#e8f0e8"];
+  hold   [label="在投放点停 0.5 s（夹爪保持闭合）", fillcolor="#e8f0e8"];
+  spot   [label="choose_drop_xy()\n在两个四边形的并集里随机取空位", fillcolor="#e8f0e8"];
+  rel    [label="move_l 直线到投放点上方（预抓取高度）\nyaw 阶梯：原→+90°→−90°→+180°→0", fillcolor="#e8f0e8"];
+  open   [label="open_wide() 两次\n等待开度到位", fillcolor="#f6e8e8"];
+  home   [label="回 Home\npicks += 1", fillcolor="#dbe9f6"];
+  done   [label="任务结束", fillcolor="#dbe9f6", shape=oval];
+
+  start -> loop;
+  loop -> blobs;
+  blobs -> idle [label="否"];
+  idle -> loop [label="继续轮询"];
+  blobs -> det [label="是"];
+  det -> sel;
+  sel -> empty1 [label="否"];
+  empty1 -> loop [label="重拍"];
+  sel -> plan [label="是\n取模型名次最靠前且 IK 可行的"];
+  plan -> down;
+  down -> close;
+  close -> d1;
+  d1 -> fail [label="是"];
+  d1 -> lift [label="否"];
+  lift -> d2;
+  d2 -> fail [label="是"];
+  d2 -> watch [label="否"];
+  watch -> d3;
+  d3 -> fail [label="是"];
+  d3 -> carry [label="否"];
+  fail -> loop [label="retry：同一个物体"];
+  carry -> hold;
+  hold -> spot;
+  spot -> rel;
+  rel -> open;
+  open -> home;
+  home -> loop [label="--loop"];
+  home -> done [label="单次/达到 --max-cycles"];
+
+  {rank=same; idle; det;}
+  {rank=same; empty1; plan;}
+}
