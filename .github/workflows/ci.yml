@@ -1,0 +1,32 @@
+# Offline syntax and shell smoke check for the AnyGrasp pick pipeline.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Smoke check
+        run: |
+          python -m compileall -q pipeline tools
+          bash -n run_pick.sh pipeline/run_pick.sh
