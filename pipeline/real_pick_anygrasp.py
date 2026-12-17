@@ -2764,7 +2764,7 @@ def setup_gripper(args):
         _p = litegrip_src()
         if _p is not None and str(_p) not in sys.path:
             sys.path.insert(0, str(_p))
-        from litegrip import LiteGrip
+        from litegrip_compat import LiteGrip
         grip = LiteGrip(channel=args.can_channel, can_id=args.can_id)
         grip.connect()
         # Without a calibration the SDK cannot tell which way is "open":

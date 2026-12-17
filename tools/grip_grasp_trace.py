@@ -84,7 +84,7 @@ def main() -> None:
                       f"measured {pos0:.1f} -> {posN:.1f} mm   "
                       f"(measured moved {posN - pos0:+.1f} mm)")
 
-        grip.open(force_n=rp.OPEN_FORCE_N)
+        grip.open()
         print(f"  after open: {grip.get_position():.1f} mm")
 
     grip.stop()

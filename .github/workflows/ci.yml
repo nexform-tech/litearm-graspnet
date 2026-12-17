@@ -28,5 +28,6 @@ jobs:
 
       - name: Smoke check
         run: |
-          python -m compileall -q pipeline tools
+          python -m compileall -q pipeline tools tests
+          python -m unittest discover -s tests -v
           bash -n run_pick.sh pipeline/run_pick.sh

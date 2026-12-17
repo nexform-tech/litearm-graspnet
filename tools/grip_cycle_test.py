@@ -9,7 +9,7 @@ stays active on the drive, so the next cycle starts with ~20 N of closing
 torque already applied against it:
 
     close #1 (fresh, nothing residual)  79.5 -> 0.20 mm   ok
-    open(25 N)                          fights the 20 N, takes 9 s
+    open()                              fights the 20 N, takes 9 s
     close #2 (20 N vs the residual)     79.5 -> 79.5 mm   10 cycles, stalled
     close #3                            same
 
@@ -92,8 +92,8 @@ def main() -> None:
 
     setup = argparse.Namespace(can_channel=args.can_channel,
                                can_id=args.can_id, open_mm=rp.WORK_STROKE_MM)
-    print(f"jaw speed {rp.GRIP_SPEED_MM_S:.0f} mm/s   open force "
-          f"{rp.OPEN_FORCE_N:.0f} N   close force {args.force:.0f} N   "
+    print(f"jaw speed {rp.GRIP_SPEED_MM_S:.0f} mm/s   "
+          f"close force {args.force:.0f} N   "
           f"hold {args.hold_s:.1f} s   "
           f"release after open: {'NO (baseline)' if args.baseline else 'yes'}")
     grip = rp.setup_gripper(setup)
@@ -135,8 +135,8 @@ def main() -> None:
               f"({'NO TRAVEL' if g['stalled'] and (g['position_mm'] or 0) > 70 else 'closed'})")
 
         t0 = time.time()
-        r = grip.open(force_n=rp.OPEN_FORCE_N)
-        rec(f"open {rp.OPEN_FORCE_N:.0f} N", r, time.time() - t0)
+        r = grip.open()
+        rec("open()", r, time.time() - t0)
 
         if not args.baseline:
             zero_torque("stop (zero torque)")
@@ -152,7 +152,7 @@ def main() -> None:
     Path(args.out).write_text(json.dumps(rows, indent=1))
     print(f"\nraw numbers -> {args.out}")
 
-    grip.open(force_n=rp.OPEN_FORCE_N)
+    grip.open()
     grip.stop()
 
 
