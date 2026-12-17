@@ -33,6 +33,7 @@ Anygrasp/
     extrinsics.py
     arm_fk.py
     litearm_paths.py
+    litegrip_compat.py        compatibility shim for the pinned litegrip SDK
     litearm_description.urdf
     test_place.py
     test_drop_to_grasp.py
@@ -60,7 +61,7 @@ and the whole folder can be copied anywhere.
 | Item | Value | Note |
 | --- | --- | --- |
 | Arm | LiteArm SE, 7-DOF | `/dev/ttyACM0`, exclusive; disconnect LiteArm Studio first |
-| Gripper | LiteGrip | `can0`, CAN ID `0x08`; work stroke 74 mm |
+| Gripper | LiteGrip | `can1` on the current rig (CLI default `can0`), CAN ID `0x08`; work stroke 74 mm |
 | Camera | **RealSense D435i** | 1280×720 @30; depth aligned to colour; USB3 |
 | AI box | Noema Edge | `192.168.31.64:18203`; must have **GRASPNET** loaded |
 | Host | Linux x86_64 | Python **3.10** (the vendor `.so` is cp310) |
@@ -86,10 +87,33 @@ export FLEXIV_AIDK_LIB="/path/to/flexiv_aidk/lib_py"
 `litearm_paths.py` also accepts `LITEARM_SDK`, `LITEARM_ROOT` and
 `LITEARM_URDF` if the defaults do not match your machine.
 
+### Gripper SDK (litegrip-python)
+
+`LITEGRIP_SRC` is pinned to litegrip-python branch
+`test/device-validation-20261125` (commit `e206ea6`). Check that branch out
+and point `LITEGRIP_SRC` at its `src/` directory; do not edit the SDK itself.
+
+That SDK line keeps the single-frame MIT entry private and drops `poll`,
+`actions` and `get_position` from the public `LiteGrip` surface, and drops the
+legacy `progress=` / `force_n=` keywords. The pipeline and gripper tools
+therefore import `LiteGrip` from `pipeline/litegrip_compat.py`, which restores
+`send_mit_frame`, `poll`, `actions` (`config`, `ramp_to`), `get_position`
+(mapped to `get_state().position_mm`), and accepts the legacy keywords while
+forwarding everything else to the SDK unchanged.
+
+**`can1` calibration on the current rig:** the gripper is on `can1`, and
+`~/.litegrip/can1_calibration.json` dated 2026-09-30 does not match this unit
+(`open()` ends short and `grasp()` overruns the closed limit until the SDK
+travel guard aborts). Before running on the rig, either replace that file with
+the unit's known-good `can0` calibration with `"channel"` set to `"can1"`, or
+re-run `examples/calibrate.py --channel can1` from the SDK checkout. Pass
+`--can-channel can1` to the pipeline and the `tools/grip_*.py` tools;
+`tools/health_check.py` and `pipeline/test_place.py --grip` still use `can0`.
+
 ### Hardware interface setup (new host)
 
 - **Arm serial port**: make sure your user is in the `dialout` group (e.g. `sudo usermod -aG dialout $USER`, re-login required) and **LiteArm Studio is disconnected**.
-- **Gripper CAN bus**: verify `can0` is up (`ip -br link show can0`); if down, bring it up per your CAN adapter / LiteGrip documentation (e.g. `sudo ip link set can0 up type can bitrate <baudrate>`).
+- **Gripper CAN bus**: verify `can0` (or `can1` on the current rig) is up (`ip -br link show can0`); if down, bring it up per your CAN adapter / LiteGrip documentation (e.g. `sudo ip link set can0 up type can bitrate <baudrate>`).
 
 ---
 
@@ -347,6 +371,10 @@ pre/down/grasp/place`, `--speed-joint/-cart/-contact/-place`, `--force`,
   is newer.
 - The AI box must have GRASPNET loaded and listening on 18203.
 - The camera must be on USB3; USB2 cannot carry 1280×720@30 colour + depth.
+- `tools/anygrasp_pick_litegrip.py`, `tools/anygrasp_bin_litegrip.py` and
+  `tools/anygrasp_stack_litegrip.py` import `litegrip_gripper`, which is not
+  part of this repository; they need the `litearm-mujoco` tree (where
+  `litegrip_gripper.py` lives) on `sys.path`.
 - Arm parameters and end-effector dimensions are in [`docs/机械臂参数.md`](docs/机械臂参数.md), and the full execution flow diagram is in [`docs/流程全图-2026-11-26.md`](docs/流程全图-2026-11-26.md).
 
 ## 9. Troubleshooting and recovery

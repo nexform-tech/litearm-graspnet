@@ -30,6 +30,7 @@ Anygrasp/
     extrinsics.py
     arm_fk.py
     litearm_paths.py
+    litegrip_compat.py        固定版本 litegrip SDK 的兼容层
     litearm_description.urdf
     test_place.py
     test_drop_to_grasp.py
@@ -56,7 +57,7 @@ Anygrasp/
 | 项 | 参数 | 注意 |
 | --- | --- | --- |
 | 机械臂 | LiteArm SE，7 轴 | `/dev/ttyACM0`，独占；先断开 LiteArm Studio |
-| 夹爪 | LiteGrip | `can0`，CAN ID `0x08`；工作行程 74 mm |
+| 夹爪 | LiteGrip | 当前 rig 在 `can1`（命令行默认 `can0`），CAN ID `0x08`；工作行程 74 mm |
 | 相机 | **RealSense D435i** | 1280×720 @30；深度已对齐彩色；USB3 |
 | AI 盒子 | Noema Edge | `192.168.31.64:18203`，必须已加载 **GRASPNET** |
 | 上位机 | Linux x86_64 | Python **3.10**（厂商 `.so` 是 cp310） |
@@ -81,10 +82,32 @@ export FLEXIV_AIDK_LIB="/path/to/flexiv_aidk/lib_py"
 `litearm_paths.py` 还接受 `LITEARM_SDK`、`LITEARM_ROOT`、`LITEARM_URDF`，
 默认路径不匹配时用环境变量覆盖。
 
+### 夹爪 SDK（litegrip-python）
+
+`LITEGRIP_SRC` 固定到 litegrip-python 的 `test/device-validation-20261125`
+分支（commit `e206ea6`）。检出该分支并把 `LITEGRIP_SRC` 指向其 `src/` 目录；
+不要修改 SDK 本身。
+
+该版本 SDK 把单帧 MIT 入口收成私有方法，并从 `LiteGrip` 公开接口中去掉了
+`poll`、`actions` 和 `get_position`，也不再接受旧的 `progress=` / `force_n=`
+关键字。因此管线和夹爪工具从 `pipeline/litegrip_compat.py` 导入 `LiteGrip`：
+兼容层补回 `send_mit_frame`、`poll`、`actions`（`config`、`ramp_to`）、
+`get_position`（映射到 `get_state().position_mm`），接受旧关键字，其余属性
+原样转发给 SDK。
+
+**当前 rig 的 `can1` 标定：** 夹爪现在接在 `can1`，2026-09-30 的
+`~/.litegrip/can1_calibration.json` 与这台单体不匹配（`open()` 走不满，
+`grasp()` 会越过闭合限位直到 SDK travel guard 中止）。上 rig 运行前，先把
+这台单体正确的 `can0` 标定复制成 `~/.litegrip/can1_calibration.json` 并把
+`"channel"` 改为 `"can1"`，或者在 SDK 检出目录里重新运行
+`examples/calibrate.py --channel can1`。运行管线和 `tools/grip_*.py` 工具时传
+`--can-channel can1`；`tools/health_check.py` 和 `pipeline/test_place.py --grip`
+仍然使用 `can0`。
+
 ### 硬件接口准备（新机器必看）
 
 - **机械臂串口**：确保当前用户在 `dialout` 组（如 `sudo usermod -aG dialout $USER`，重新登录生效），且 **LiteArm Studio 已断开连接**。
-- **夹爪 CAN 口**：确认 `can0` 已启用（`ip -br link show can0`）；如未启动，按所用 CAN 卡与 LiteGrip 文档拉起接口（例如 `sudo ip link set can0 up type can bitrate <波特率>`）。
+- **夹爪 CAN 口**：确认 `can0`（当前 rig 为 `can1`）已启用（`ip -br link show can0`）；如未启动，按所用 CAN 卡与 LiteGrip 文档拉起接口（例如 `sudo ip link set can0 up type can bitrate <波特率>`）。
 
 ---
 
@@ -325,6 +348,10 @@ GRASP_FRAMES = (
 - 运动护栏在这份快照里是**支架面**；折线杆护栏是后来才加的。
 - AI 盒子必须已加载 GRASPNET 并监听 18203。
 - 相机必须在 USB3 口；USB2 跑不了 1280×720@30 的彩色+深度。
+- `tools/anygrasp_pick_litegrip.py`、`tools/anygrasp_bin_litegrip.py` 和
+  `tools/anygrasp_stack_litegrip.py` 依赖 `litegrip_gripper`，它不在本仓库中；
+  需要把 `litearm-mujoco` 树（`litegrip_gripper.py` 所在位置）加入
+  `sys.path`。
 - 机械臂与末端夹爪尺寸参考 [`docs/机械臂参数.zh-CN.md`](docs/机械臂参数.zh-CN.md)，完整执行流程图见 [`docs/流程全图-2026-11-26.zh-CN.md`](docs/流程全图-2026-11-26.zh-CN.md)。
 
 ## 9. 常见故障与恢复
