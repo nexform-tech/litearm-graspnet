@@ -120,7 +120,7 @@ def check_arm(port: str) -> bool:
 def check_gripper(channel: str) -> bool:
     line(f"GRIPPER ({channel})")
     try:
-        from litegrip import LiteGrip
+        from litegrip_compat import LiteGrip
     except Exception as exc:            # noqa: BLE001
         print(f"  SDK not importable: {exc}")
         return False

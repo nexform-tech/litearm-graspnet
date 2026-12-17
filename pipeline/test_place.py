@@ -159,7 +159,7 @@ def main() -> int:
             if _p is not None and str(_p) not in sys.path:
                 sys.path.insert(0, str(_p))
             try:
-                from litegrip import LiteGrip
+                from litegrip_compat import LiteGrip
                 grip = LiteGrip(channel="can0", can_id=0x08)
                 grip.connect()
                 grip.load_calibration()

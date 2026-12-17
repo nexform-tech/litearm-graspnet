@@ -58,8 +58,9 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
-from litearm_paths import add_sdk_paths  # noqa: E402
+from litearm_paths import add_root, add_sdk_paths  # noqa: E402
 
+add_root()
 add_sdk_paths(litegrip=True)
 
 
@@ -100,7 +101,7 @@ def show(tag, mm, fresh, age, tau, force, vel):
 # Connection
 # --------------------------------------------------------------------------
 def connect(args, enable=False):
-    from litegrip import LiteGrip
+    from litegrip_compat import LiteGrip
     grip = LiteGrip(channel=args.can_channel, can_id=args.can_id)
     grip.connect()
     try:
